@@ -42,7 +42,19 @@ jobs:
     - script: |
         rm -rf "$(System.DefaultWorkingDirectory)/build"
         cibuildwheel --output-dir "$(System.DefaultWorkingDirectory)/dist" .
+      env:
+        CIBW_BUILD: "cp38-* cp39-* cp310-* cp311-*" 
       displayName: "Build binary wheels"
+
+    - script: pip install --upgrade pip cibuildwheel==4.4.0
+      displayName: Install newer build tools
+
+    - script: |
+        rm -rf "$(System.DefaultWorkingDirectory)/build"
+        cibuildwheel --output-dir "$(System.DefaultWorkingDirectory)/dist" .
+      env: 
+        CIBW_BUILD: "cp312-* cp313-* cp314* cp315*" 
+      displayName: "Build newer python binary wheels"
 
     # Check the install artifacts
     - script: ls -lR "$(System.DefaultWorkingDirectory)/dist"

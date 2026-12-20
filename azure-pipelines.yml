@@ -22,7 +22,7 @@ schedules:
     include:
     - master
     - develop
-  always: true
+  always: "true"
 
 jobs:
   - template: azure-template-tox-job.yml
